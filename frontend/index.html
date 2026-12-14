@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEPHORA — Care That Feels Like You.</title>
+  <meta
+    name="description"
+    content="Discover facial moisturisers that match your skin, favourite ingredients, and budget. Personalised skincare recommendations powered by real customer reviews and ingredient matching."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Floating Glass Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a href="#/" class="brand-logo" data-route="/">
+        <span class="brand-wordmark">SEPHORA</span>
+        <span class="brand-sub">Care That Feels Like You.</span>
+      </a>
+
+      <ul class="nav-links" id="desktop-nav">
+        <li><a href="#/" class="nav-link" data-nav="home">Home</a></li>
+        <li><a href="#/discover" class="nav-link" data-nav="discover">Discover</a></li>
+        <li><a href="#/how-it-works" class="nav-link" data-nav="how-it-works">How It Works</a></li>
+        <li><a href="#/about" class="nav-link" data-nav="about">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#/compare" class="nav-compare-pill" id="nav-compare-pill" aria-label="Compare products" hidden>
+          Compare (<span id="nav-compare-count">0</span>)
+        </a>
+        <a href="#/saved" class="nav-compare-pill" id="nav-saved-pill" aria-label="Saved products" hidden>
+          Saved (<span id="nav-saved-count">0</span>)
+        </a>
+        <a href="#/login" class="btn btn-ghost btn-sm nav-auth-link" id="nav-login-link" data-nav="login">Login</a>
+        <a href="#/quiz" class="btn btn-primary btn-sm nav-cta-btn" id="nav-get-started-btn">Get Started</a>
+        <div id="nav-user-controls" class="nav-user-controls" hidden>
+          <span id="nav-user-greeting" class="nav-user-greeting"></span>
+          <button type="button" class="btn btn-outline btn-sm" id="nav-logout-btn">Logout</button>
+        </div>
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="mobile-drawer-inner">
+        <a href="#/" class="mobile-link" data-close-drawer>Home</a>
+        <a href="#/discover" class="mobile-link" data-close-drawer>Discover</a>
+        <a href="#/how-it-works" class="mobile-link" data-close-drawer>How It Works</a>
+        <a href="#/about" class="mobile-link" data-close-drawer>About</a>
+        <a href="#/compare" class="mobile-link" data-close-drawer>Compare (<span id="mobile-compare-count">0</span>)</a>
+        <a href="#/saved" class="mobile-link" id="mobile-saved-link" data-close-drawer hidden>Saved (<span id="mobile-saved-count">0</span>)</a>
+        <div class="mobile-drawer-actions" id="mobile-guest-actions">
+          <a href="#/login" class="btn btn-outline btn-block" data-close-drawer>Login</a>
+          <a href="#/quiz" class="btn btn-primary btn-block" data-close-drawer>Get Started</a>
+        </div>
+        <div class="mobile-drawer-actions" id="mobile-user-actions" hidden>
+          <a href="#/quiz" class="btn btn-primary btn-block" data-close-drawer>Find My Match</a>
+          <button type="button" class="btn btn-outline btn-block" id="mobile-logout-btn" data-close-drawer>Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA Outlet -->
+  <main id="main-content" tabindex="-1"></main>
+
+  <!-- Floating Comparison Tray -->
+  <div class="compare-tray" id="compare-tray" hidden role="region" aria-label="Product comparison tray">
+    <div class="compare-tray-inner">
+      <div class="compare-tray-info">
+        <span class="compare-tray-title">Compare Moisturisers</span>
+        <span class="compare-tray-items" id="compare-tray-items"></span>
+      </div>
+      <div class="compare-tray-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="clear-compare-btn">Clear</button>
+        <a href="#/compare" class="btn btn-primary btn-sm">Compare Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-wordmark">SEPHORA</div>
+        <p class="footer-tagline">Care That Feels Like You.</p>
+        <p class="footer-note">
+          A personalised facial moisturiser discovery experience powered by real ingredient matching and verified Sephora customer review signals.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/discover">Discover</a></li>
+          <li><a href="#/how-it-works">How It Works</a></li>
+          <li><a href="#/about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Personalise</h3>
+        <ul>
+          <li><a href="#/quiz">Find My Match</a></li>
+          <li><a href="#/compare">Compare Products</a></li>
+          <li><a href="#/login">Login</a></li>
+          <li><a href="#/signup">Sign Up</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Project Information</h3>
+        <p class="footer-meta">
+          SEPHORA – Predict Your Next Moisturiser<br />
+          404 Facial Moisturisers · 214,942 Cleaned Reviews · 2,574 Ingredients
+        </p>
+        <p class="footer-meta">
+          INR prices are estimated conversions from USD and do not represent verified Indian retail prices. Not medical advice.
+        </p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 SEPHORA – Care That Feels Like You.</span>
+      <span id="footer-api-status" class="api-status-dot">Checking API...</span>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

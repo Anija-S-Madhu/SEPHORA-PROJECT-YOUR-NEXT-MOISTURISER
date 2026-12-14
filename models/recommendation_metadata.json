@@ -1,0 +1,840 @@
+{
+  "project": "SEPHORA - Predict Your Next Moisturiser",
+  "phase": "Phase 5 - Hybrid Recommendation Model Development",
+  "random_seed": 42,
+  "total_products": 404,
+  "train_reviewed_products": 394,
+  "train_cold_start_products": 10,
+  "supported_skin_types": [
+    "dry",
+    "oily",
+    "combination",
+    "normal"
+  ],
+  "split_strategy": {
+    "method": "chronological_within_user",
+    "tie_breaker": "product_id ascending",
+    "single_product_users_policy": "retained in train_reviews for product signals; excluded from personalised evaluation",
+    "multi_product_2_policy": "earliest -> train, latest -> test",
+    "multi_product_3plus_policy": "earlier -> train, 2nd latest -> val, latest -> test",
+    "total_cleaned_reviews": 214942,
+    "total_unique_authors": 156354,
+    "single_product_authors": 124207,
+    "multi_product_authors_ge2": 32147,
+    "multi_product_authors_ge3": 10614,
+    "train_review_rows": 172113,
+    "val_review_rows": 10614,
+    "test_review_rows": 32147,
+    "eligible_val_queries": 8393
+  },
+  "content_model": {
+    "artifact_path": "models/content_based_model.pkl",
+    "block_weights": {
+      "content_tfidf": 1.0,
+      "ingredient_tfidf": 1.2,
+      "highlights_suitability": 0.9,
+      "actives_ingredients": 0.8,
+      "price": 0.35
+    },
+    "feature_matrix_shape": [
+      404,
+      7585
+    ],
+    "similarity_metric": "cosine_similarity"
+  },
+  "review_model": {
+    "bayesian_smoothing_m": 20.0,
+    "global_train_rating_mean": 4.3264,
+    "global_train_rec_pct_mean": 85.05,
+    "cold_start_handling": "NaN preserved; no fabricated ratings; hybrid falls back to content + explicit skin suitability"
+  },
+  "tuned_hybrid_weights": {
+    "content": 0.45,
+    "review": 0.55,
+    "skin_explicit": 0.0,
+    "skin_cust": 0.0
+  },
+  "validation_baselines": [
+    {
+      "name": "Content-Only",
+      "weights": {
+        "content": 1.0,
+        "review": 0.0,
+        "skin_explicit": 0.0,
+        "skin_cust": 0.0
+      },
+      "metrics": {
+        "n_queries": 8393,
+        "Precision@5": 0.03989,
+        "Recall@5": 0.19945,
+        "NDCG@5": 0.17608,
+        "Coverage@5": 0.953,
+        "UniqueItems@5": 385,
+        "Precision@10": 0.02188,
+        "Recall@10": 0.21875,
+        "NDCG@10": 0.18224,
+        "Coverage@10": 0.9777,
+        "UniqueItems@10": 395,
+        "Precision@20": 0.01256,
+        "Recall@20": 0.25128,
+        "NDCG@20": 0.19039,
+        "Coverage@20": 0.9975,
+        "UniqueItems@20": 403
+      }
+    },
+    {
+      "name": "Review/Popularity-Only",
+      "weights": {
+        "content": 0.0,
+        "review": 1.0,
+        "skin_explicit": 0.0,
+        "skin_cust": 0.0
+      },
+      "metrics": {
+        "n_queries": 8393,
+        "Precision@5": 0.02118,
+        "Recall@5": 0.10592,
+        "NDCG@5": 0.07009,
+        "Coverage@5": 0.0297,
+        "UniqueItems@5": 12,
+        "Precision@10": 0.01581,
+        "Recall@10": 0.15811,
+        "NDCG@10": 0.08731,
+        "Coverage@10": 0.0446,
+        "UniqueItems@10": 18,
+        "Precision@20": 0.01105,
+        "Recall@20": 0.22102,
+        "NDCG@20": 0.1035,
+        "Coverage@20": 0.0718,
+        "UniqueItems@20": 29
+      }
+    }
+  ],
+  "validation_top5_hybrid_configs": [
+    {
+      "name": "Hybrid-Grid",
+      "weights": {
+        "content": 0.45,
+        "review": 0.55,
+        "skin_explicit": 0.0,
+        "skin_cust": 0.0
+      },
+      "metrics": {
+        "n_queries": 8393,
+        "Precision@5": 0.04651,
+        "Recall@5": 0.23257,
+        "NDCG@5": 0.19477,
+        "Coverage@5": 0.6064,
+        "UniqueItems@5": 245,
+        "Precision@10": 0.02805,
+        "Recall@10": 0.28047,
+        "NDCG@10": 0.21029,
+        "Coverage@10": 0.6584,
+        "UniqueItems@10": 266,
+        "Precision@20": 0.0178,
+        "Recall@20": 0.35601,
+        "NDCG@20": 0.2292,
+        "Coverage@20": 0.7129,
+        "UniqueItems@20": 288
+      }
+    },
+    {
+      "name": "Hybrid-Grid",
+      "weights": {
+        "content": 0.5,
+        "review": 0.5,
+        "skin_explicit": 0.0,
+        "skin_cust": 0.0
+      },
+      "metrics": {
+        "n_queries": 8393,
+        "Precision@5": 0.04566,
+        "Recall@5": 0.22829,
+        "NDCG@5": 0.19377,
+        "Coverage@5": 0.6436,
+        "UniqueItems@5": 260,
+        "Precision@10": 0.0278,
+        "Recall@10": 0.27797,
+        "NDCG@10": 0.20979,
+        "Coverage@10": 0.7129,
+        "UniqueItems@10": 288,
+        "Precision@20": 0.01754,
+        "Recall@20": 0.35089,
+        "NDCG@20": 0.22804,
+        "Coverage@20": 0.7723,
+        "UniqueItems@20": 312
+      }
+    },
+    {
+      "name": "Hybrid-Grid",
+      "weights": {
+        "content": 0.4,
+        "review": 0.55,
+        "skin_explicit": 0.0,
+        "skin_cust": 0.05
+      },
+      "metrics": {
+        "n_queries": 8393,
+        "Precision@5": 0.04601,
+        "Recall@5": 0.23007,
+        "NDCG@5": 0.19411,
+        "Coverage@5": 0.5594,
+        "UniqueItems@5": 226,
+        "Precision@10": 0.0278,
+        "Recall@10": 0.27797,
+        "NDCG@10": 0.20954,
+        "Coverage@10": 0.6188,
+        "UniqueItems@10": 250,
+        "Precision@20": 0.01747,
+        "Recall@20": 0.34934,
+        "NDCG@20": 0.22749,
+        "Coverage@20": 0.6658,
+        "UniqueItems@20": 269
+      }
+    },
+    {
+      "name": "Hybrid-Grid",
+      "weights": {
+        "content": 0.45,
+        "review": 0.5,
+        "skin_explicit": 0.0,
+        "skin_cust": 0.05
+      },
+      "metrics": {
+        "n_queries": 8393,
+        "Precision@5": 0.04554,
+        "Recall@5": 0.22769,
+        "NDCG@5": 0.19314,
+        "Coverage@5": 0.6188,
+        "UniqueItems@5": 250,
+        "Precision@10": 0.02763,
+        "Recall@10": 0.2763,
+        "NDCG@10": 0.20886,
+        "Coverage@10": 0.6683,
+        "UniqueItems@10": 270,
+        "Precision@20": 0.01732,
+        "Recall@20": 0.34636,
+        "NDCG@20": 0.22639,
+        "Coverage@20": 0.7203,
+        "UniqueItems@20": 291
+      }
+    },
+    {
+      "name": "Hybrid-Grid",
+      "weights": {
+        "content": 0.55,
+        "review": 0.45,
+        "skin_explicit": 0.0,
+        "skin_cust": 0.0
+      },
+      "metrics": {
+        "n_queries": 8393,
+        "Precision@5": 0.04485,
+        "Recall@5": 0.22423,
+        "NDCG@5": 0.19204,
+        "Coverage@5": 0.7203,
+        "UniqueItems@5": 291,
+        "Precision@10": 0.02755,
+        "Recall@10": 0.27547,
+        "NDCG@10": 0.20844,
+        "Coverage@10": 0.7574,
+        "UniqueItems@10": 306,
+        "Precision@20": 0.01713,
+        "Recall@20": 0.34255,
+        "NDCG@20": 0.22528,
+        "Coverage@20": 0.802,
+        "UniqueItems@20": 324
+      }
+    }
+  ],
+  "test_evaluation": {
+    "eligible_test_queries": 23962,
+    "total_test_holdout_users": 32147,
+    "models": [
+      {
+        "name": "Content-Based Model",
+        "weights": {
+          "content": 1.0,
+          "review": 0.0,
+          "skin_explicit": 0.0,
+          "skin_cust": 0.0
+        },
+        "metrics": {
+          "n_queries": 23962,
+          "Precision@5": 0.05505,
+          "Recall@5": 0.27527,
+          "NDCG@5": 0.25616,
+          "Coverage@5": 0.9653,
+          "UniqueItems@5": 390,
+          "Precision@10": 0.02947,
+          "Recall@10": 0.29472,
+          "NDCG@10": 0.2625,
+          "Coverage@10": 0.9901,
+          "UniqueItems@10": 400,
+          "Precision@20": 0.01613,
+          "Recall@20": 0.32264,
+          "NDCG@20": 0.26951,
+          "Coverage@20": 1.0,
+          "UniqueItems@20": 404
+        }
+      },
+      {
+        "name": "Review/Popularity Baseline",
+        "weights": {
+          "content": 0.0,
+          "review": 1.0,
+          "skin_explicit": 0.0,
+          "skin_cust": 0.0
+        },
+        "metrics": {
+          "n_queries": 23962,
+          "Precision@5": 0.01958,
+          "Recall@5": 0.09791,
+          "NDCG@5": 0.05691,
+          "Coverage@5": 0.0297,
+          "UniqueItems@5": 12,
+          "Precision@10": 0.01665,
+          "Recall@10": 0.16647,
+          "NDCG@10": 0.08028,
+          "Coverage@10": 0.0446,
+          "UniqueItems@10": 18,
+          "Precision@20": 0.01164,
+          "Recall@20": 0.23279,
+          "NDCG@20": 0.09731,
+          "Coverage@20": 0.0718,
+          "UniqueItems@20": 29
+        }
+      },
+      {
+        "name": "Hybrid Model (Validation-Tuned)",
+        "weights": {
+          "content": 0.45,
+          "review": 0.55,
+          "skin_explicit": 0.0,
+          "skin_cust": 0.0
+        },
+        "metrics": {
+          "n_queries": 23962,
+          "Precision@5": 0.05904,
+          "Recall@5": 0.29518,
+          "NDCG@5": 0.26616,
+          "Coverage@5": 0.6485,
+          "UniqueItems@5": 262,
+          "Precision@10": 0.03395,
+          "Recall@10": 0.3395,
+          "NDCG@10": 0.28037,
+          "Coverage@10": 0.7054,
+          "UniqueItems@10": 285,
+          "Precision@20": 0.02003,
+          "Recall@20": 0.40068,
+          "NDCG@20": 0.29583,
+          "Coverage@20": 0.7525,
+          "UniqueItems@20": 304
+        }
+      },
+      {
+        "name": "Hybrid Model (Skin-Aware Reference)",
+        "weights": {
+          "content": 0.42,
+          "review": 0.5,
+          "skin_explicit": 0.03,
+          "skin_cust": 0.05
+        },
+        "metrics": {
+          "n_queries": 23962,
+          "Precision@5": 0.05914,
+          "Recall@5": 0.29568,
+          "NDCG@5": 0.26653,
+          "Coverage@5": 0.6485,
+          "UniqueItems@5": 262,
+          "Precision@10": 0.03352,
+          "Recall@10": 0.33516,
+          "NDCG@10": 0.2794,
+          "Coverage@10": 0.7054,
+          "UniqueItems@10": 285,
+          "Precision@20": 0.01903,
+          "Recall@20": 0.38069,
+          "NDCG@20": 0.29078,
+          "Coverage@20": 0.7624,
+          "UniqueItems@20": 308
+        }
+      }
+    ],
+    "skin_type_breakdown": {
+      "dry": {
+        "n_queries": 5009,
+        "content_only": {
+          "n_queries": 5009,
+          "Precision@10": 0.02999,
+          "Recall@10": 0.29986,
+          "NDCG@10": 0.26878,
+          "Coverage@10": 0.9752,
+          "UniqueItems@10": 394
+        },
+        "review_only": {
+          "n_queries": 5009,
+          "Precision@10": 0.01877,
+          "Recall@10": 0.18766,
+          "NDCG@10": 0.08553,
+          "Coverage@10": 0.0446,
+          "UniqueItems@10": 18
+        },
+        "hybrid_tuned": {
+          "n_queries": 5009,
+          "Precision@10": 0.03568,
+          "Recall@10": 0.35676,
+          "NDCG@10": 0.29283,
+          "Coverage@10": 0.6485,
+          "UniqueItems@10": 262
+        },
+        "hybrid_skin_aware": {
+          "n_queries": 5009,
+          "Precision@10": 0.03568,
+          "Recall@10": 0.35676,
+          "NDCG@10": 0.29438,
+          "Coverage@10": 0.6139,
+          "UniqueItems@10": 248
+        }
+      },
+      "oily": {
+        "n_queries": 2377,
+        "content_only": {
+          "n_queries": 2377,
+          "Precision@10": 0.02962,
+          "Recall@10": 0.29617,
+          "NDCG@10": 0.25953,
+          "Coverage@10": 0.9554,
+          "UniqueItems@10": 386
+        },
+        "review_only": {
+          "n_queries": 2377,
+          "Precision@10": 0.01472,
+          "Recall@10": 0.14724,
+          "NDCG@10": 0.07227,
+          "Coverage@10": 0.0421,
+          "UniqueItems@10": 17
+        },
+        "hybrid_tuned": {
+          "n_queries": 2377,
+          "Precision@10": 0.03193,
+          "Recall@10": 0.31931,
+          "NDCG@10": 0.2682,
+          "Coverage@10": 0.5965,
+          "UniqueItems@10": 241
+        },
+        "hybrid_skin_aware": {
+          "n_queries": 2377,
+          "Precision@10": 0.03218,
+          "Recall@10": 0.32183,
+          "NDCG@10": 0.26004,
+          "Coverage@10": 0.5668,
+          "UniqueItems@10": 229
+        }
+      },
+      "combination": {
+        "n_queries": 12791,
+        "content_only": {
+          "n_queries": 12791,
+          "Precision@10": 0.02895,
+          "Recall@10": 0.2895,
+          "NDCG@10": 0.25727,
+          "Coverage@10": 0.9802,
+          "UniqueItems@10": 396
+        },
+        "review_only": {
+          "n_queries": 12791,
+          "Precision@10": 0.01619,
+          "Recall@10": 0.16191,
+          "NDCG@10": 0.07939,
+          "Coverage@10": 0.0446,
+          "UniqueItems@10": 18
+        },
+        "hybrid_tuned": {
+          "n_queries": 12791,
+          "Precision@10": 0.03317,
+          "Recall@10": 0.33172,
+          "NDCG@10": 0.27398,
+          "Coverage@10": 0.6708,
+          "UniqueItems@10": 271
+        },
+        "hybrid_skin_aware": {
+          "n_queries": 12791,
+          "Precision@10": 0.03255,
+          "Recall@10": 0.32546,
+          "NDCG@10": 0.27322,
+          "Coverage@10": 0.6436,
+          "UniqueItems@10": 260
+        }
+      },
+      "normal": {
+        "n_queries": 3130,
+        "content_only": {
+          "n_queries": 3130,
+          "Precision@10": 0.02831,
+          "Recall@10": 0.28307,
+          "NDCG@10": 0.25318,
+          "Coverage@10": 0.9777,
+          "UniqueItems@10": 395
+        },
+        "review_only": {
+          "n_queries": 3130,
+          "Precision@10": 0.01623,
+          "Recall@10": 0.1623,
+          "NDCG@10": 0.0795,
+          "Coverage@10": 0.0396,
+          "UniqueItems@10": 16
+        },
+        "hybrid_tuned": {
+          "n_queries": 3130,
+          "Precision@10": 0.03387,
+          "Recall@10": 0.33866,
+          "NDCG@10": 0.27498,
+          "Coverage@10": 0.6411,
+          "UniqueItems@10": 259
+        },
+        "hybrid_skin_aware": {
+          "n_queries": 3130,
+          "Precision@10": 0.03294,
+          "Recall@10": 0.32939,
+          "NDCG@10": 0.27444,
+          "Coverage@10": 0.6064,
+          "UniqueItems@10": 245
+        }
+      },
+      "Missing": {
+        "n_queries": 655,
+        "content_only": {
+          "n_queries": 655,
+          "Precision@10": 0.04076,
+          "Recall@10": 0.40763,
+          "NDCG@10": 0.37199,
+          "Coverage@10": 0.8614,
+          "UniqueItems@10": 348
+        },
+        "review_only": {
+          "n_queries": 655,
+          "Precision@10": 0.01832,
+          "Recall@10": 0.18321,
+          "NDCG@10": 0.0904,
+          "Coverage@10": 0.0347,
+          "UniqueItems@10": 14
+        },
+        "hybrid_tuned": {
+          "n_queries": 655,
+          "Precision@10": 0.04366,
+          "Recall@10": 0.43664,
+          "NDCG@10": 0.37986,
+          "Coverage@10": 0.4876,
+          "UniqueItems@10": 197
+        },
+        "hybrid_skin_aware": {
+          "n_queries": 655,
+          "Precision@10": 0.04351,
+          "Recall@10": 0.43511,
+          "NDCG@10": 0.37926,
+          "Coverage@10": 0.5,
+          "UniqueItems@10": 202
+        }
+      }
+    },
+    "cold_start_verification": {
+      "total_products_scored": 404,
+      "zero_review_products_full_data": [
+        "P468407",
+        "P474858",
+        "P477811",
+        "P481168",
+        "P503998",
+        "P504011",
+        "P504674",
+        "P504698",
+        "P505335"
+      ],
+      "zero_review_products_train_split": [
+        "P503998",
+        "P501585",
+        "P505335",
+        "P504674",
+        "P504011",
+        "P477811",
+        "P474858",
+        "P468407",
+        "P504698",
+        "P481168"
+      ],
+      "all_cold_start_finite_in_hybrid": true,
+      "cold_start_neighbor_rank_checks": [
+        {
+          "cold_product_id": "P503998",
+          "product_name": "Algae Peptide Regenerative Moisturizer",
+          "brand_name": "Algenist",
+          "nearest_reviewed_seed": "P411403",
+          "seed_cosine_sim": 0.3809,
+          "rank_in_content_model": 6,
+          "rank_in_hybrid_model": 386,
+          "hybrid_score_finite": true
+        },
+        {
+          "cold_product_id": "P501585",
+          "product_name": "Super Restorative Anti-Aging Night Moisturizer",
+          "brand_name": "Clarins",
+          "nearest_reviewed_seed": "P501566",
+          "seed_cosine_sim": 0.9932,
+          "rank_in_content_model": 1,
+          "rank_in_hybrid_model": 1,
+          "hybrid_score_finite": true
+        },
+        {
+          "cold_product_id": "P505335",
+          "product_name": "Hydra-Essentiel Silky Moisturizer with Double Dose Hyaluronic Acid",
+          "brand_name": "Clarins",
+          "nearest_reviewed_seed": "P429504",
+          "seed_cosine_sim": 0.5721,
+          "rank_in_content_model": 1,
+          "rank_in_hybrid_model": 24,
+          "hybrid_score_finite": true
+        },
+        {
+          "cold_product_id": "P504674",
+          "product_name": "Even Better Brightening Moisturizer SPF 20",
+          "brand_name": "CLINIQUE",
+          "nearest_reviewed_seed": "P468351",
+          "seed_cosine_sim": 0.7864,
+          "rank_in_content_model": 1,
+          "rank_in_hybrid_model": 1,
+          "hybrid_score_finite": true
+        },
+        {
+          "cold_product_id": "P504011",
+          "product_name": "Super Anti-Aging Night Cream",
+          "brand_name": "Dr. Barbara Sturm",
+          "nearest_reviewed_seed": "P471017",
+          "seed_cosine_sim": 0.4876,
+          "rank_in_content_model": 1,
+          "rank_in_hybrid_model": 228,
+          "hybrid_score_finite": true
+        },
+        {
+          "cold_product_id": "P477811",
+          "product_name": "Rare Earth Pore Minimizing Lotion",
+          "brand_name": "Kiehl's Since 1851",
+          "nearest_reviewed_seed": "P443366",
+          "seed_cosine_sim": 0.2897,
+          "rank_in_content_model": 2,
+          "rank_in_hybrid_model": 393,
+          "hybrid_score_finite": true
+        },
+        {
+          "cold_product_id": "P474858",
+          "product_name": "Hydra Prep Soothing & Hydrating Gel",
+          "brand_name": "Shani Darden Skin Care",
+          "nearest_reviewed_seed": "P443358",
+          "seed_cosine_sim": 0.3537,
+          "rank_in_content_model": 3,
+          "rank_in_hybrid_model": 388,
+          "hybrid_score_finite": true
+        },
+        {
+          "cold_product_id": "P468407",
+          "product_name": "Vital Perfection Uplifting and Firming Day Cream SPF 30",
+          "brand_name": "Shiseido",
+          "nearest_reviewed_seed": "P457854",
+          "seed_cosine_sim": 0.9941,
+          "rank_in_content_model": 1,
+          "rank_in_hybrid_model": 1,
+          "hybrid_score_finite": true
+        },
+        {
+          "cold_product_id": "P504698",
+          "product_name": "Bio Hyaluronic Moisturizer Cream",
+          "brand_name": "SOBEL SKIN Rx",
+          "nearest_reviewed_seed": "P479327",
+          "seed_cosine_sim": 0.4122,
+          "rank_in_content_model": 1,
+          "rank_in_hybrid_model": 347,
+          "hybrid_score_finite": true
+        },
+        {
+          "cold_product_id": "P481168",
+          "product_name": "Mini The Dewy Skin Cream Plumping & Hydrating Moisturizer",
+          "brand_name": "Tatcha",
+          "nearest_reviewed_seed": "P441101",
+          "seed_cosine_sim": 0.9961,
+          "rank_in_content_model": 1,
+          "rank_in_hybrid_model": 1,
+          "hybrid_score_finite": true
+        }
+      ]
+    },
+    "sample_skin_aware_recommendations": {
+      "dry": [
+        {
+          "product_id": "P468821",
+          "product_name": "Ultra Repair Firming Collagen Cream with Peptides and Niacinamide",
+          "brand_name": "First Aid Beauty",
+          "price_usd": 44.0,
+          "explicit_suitability_for_skin": null,
+          "score": 0.6989
+        },
+        {
+          "product_id": "P375534",
+          "product_name": "Ultra Repair Face Moisturizer",
+          "brand_name": "First Aid Beauty",
+          "price_usd": 28.0,
+          "explicit_suitability_for_skin": 0,
+          "score": 0.6731
+        },
+        {
+          "product_id": "P421996",
+          "product_name": "Ultra Facial Moisturizing Cream with Squalane",
+          "brand_name": "Kiehl's Since 1851",
+          "price_usd": 78.0,
+          "explicit_suitability_for_skin": 1,
+          "score": 0.6335
+        },
+        {
+          "product_id": "P501165",
+          "product_name": "SHIKULIME Mega Hydrating Moisturizer",
+          "brand_name": "WASO",
+          "price_usd": 36.0,
+          "explicit_suitability_for_skin": null,
+          "score": 0.6229
+        },
+        {
+          "product_id": "P444216",
+          "product_name": "After-Dark Natural Peptide Sleeping Cream",
+          "brand_name": "Naturally Serious",
+          "price_usd": 37.0,
+          "explicit_suitability_for_skin": 1,
+          "score": 0.6148
+        }
+      ],
+      "oily": [
+        {
+          "product_id": "P468821",
+          "product_name": "Ultra Repair Firming Collagen Cream with Peptides and Niacinamide",
+          "brand_name": "First Aid Beauty",
+          "price_usd": 44.0,
+          "explicit_suitability_for_skin": null,
+          "score": 0.702
+        },
+        {
+          "product_id": "P375534",
+          "product_name": "Ultra Repair Face Moisturizer",
+          "brand_name": "First Aid Beauty",
+          "price_usd": 28.0,
+          "explicit_suitability_for_skin": 0,
+          "score": 0.672
+        },
+        {
+          "product_id": "P501165",
+          "product_name": "SHIKULIME Mega Hydrating Moisturizer",
+          "brand_name": "WASO",
+          "price_usd": 36.0,
+          "explicit_suitability_for_skin": null,
+          "score": 0.6226
+        },
+        {
+          "product_id": "P393076",
+          "product_name": "Ultra Repair Hydra-Firm Night Cream",
+          "brand_name": "First Aid Beauty",
+          "price_usd": 44.0,
+          "explicit_suitability_for_skin": null,
+          "score": 0.6152
+        },
+        {
+          "product_id": "P503936",
+          "product_name": "Black Tea Anti-Aging Moisturizer with Retinol-Alternative BT Matrix",
+          "brand_name": "fresh",
+          "price_usd": 95.0,
+          "explicit_suitability_for_skin": 1,
+          "score": 0.6149
+        }
+      ],
+      "combination": [
+        {
+          "product_id": "P468821",
+          "product_name": "Ultra Repair Firming Collagen Cream with Peptides and Niacinamide",
+          "brand_name": "First Aid Beauty",
+          "price_usd": 44.0,
+          "explicit_suitability_for_skin": null,
+          "score": 0.7014
+        },
+        {
+          "product_id": "P375534",
+          "product_name": "Ultra Repair Face Moisturizer",
+          "brand_name": "First Aid Beauty",
+          "price_usd": 28.0,
+          "explicit_suitability_for_skin": 0,
+          "score": 0.6728
+        },
+        {
+          "product_id": "P421996",
+          "product_name": "Ultra Facial Moisturizing Cream with Squalane",
+          "brand_name": "Kiehl's Since 1851",
+          "price_usd": 78.0,
+          "explicit_suitability_for_skin": 1,
+          "score": 0.6326
+        },
+        {
+          "product_id": "P501165",
+          "product_name": "SHIKULIME Mega Hydrating Moisturizer",
+          "brand_name": "WASO",
+          "price_usd": 36.0,
+          "explicit_suitability_for_skin": null,
+          "score": 0.6243
+        },
+        {
+          "product_id": "P444216",
+          "product_name": "After-Dark Natural Peptide Sleeping Cream",
+          "brand_name": "Naturally Serious",
+          "price_usd": 37.0,
+          "explicit_suitability_for_skin": 1,
+          "score": 0.6158
+        }
+      ],
+      "normal": [
+        {
+          "product_id": "P375534",
+          "product_name": "Ultra Repair Face Moisturizer",
+          "brand_name": "First Aid Beauty",
+          "price_usd": 28.0,
+          "explicit_suitability_for_skin": 1,
+          "score": 0.7025
+        },
+        {
+          "product_id": "P468821",
+          "product_name": "Ultra Repair Firming Collagen Cream with Peptides and Niacinamide",
+          "brand_name": "First Aid Beauty",
+          "price_usd": 44.0,
+          "explicit_suitability_for_skin": null,
+          "score": 0.7002
+        },
+        {
+          "product_id": "P421996",
+          "product_name": "Ultra Facial Moisturizing Cream with Squalane",
+          "brand_name": "Kiehl's Since 1851",
+          "price_usd": 78.0,
+          "explicit_suitability_for_skin": 1,
+          "score": 0.6337
+        },
+        {
+          "product_id": "P501165",
+          "product_name": "SHIKULIME Mega Hydrating Moisturizer",
+          "brand_name": "WASO",
+          "price_usd": 36.0,
+          "explicit_suitability_for_skin": null,
+          "score": 0.6237
+        },
+        {
+          "product_id": "P444216",
+          "product_name": "After-Dark Natural Peptide Sleeping Cream",
+          "brand_name": "Naturally Serious",
+          "price_usd": 37.0,
+          "explicit_suitability_for_skin": 1,
+          "score": 0.6158
+        }
+      ]
+    }
+  }
+}

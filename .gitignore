@@ -1,0 +1,46 @@
+# ==============================================================================
+# SEPHORA - Predict Your Next Moisturiser (.gitignore)
+# ==============================================================================
+
+# 1. Runtime SQLite database, WAL sidecars & secret keys (NEVER commit)
+database/*.db
+database/*.db-wal
+database/*.db-shm
+database/*.sqlite
+database/*.sqlite3
+database/.flask_secret
+*.flask_secret
+
+# 2. Environment variables, credentials & keys
+.env
+.env.*
+*.pem
+*.key
+
+# 3. Python virtual environments & bytecode caches
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 4. Raw datasets & oversized intermediate CSVs exceeding GitHub limits (>100 MB)
+#    Original datasets live locally in dataset/raw/; runtime & tests only require
+#    models/, dataset/processed/moisturisers.csv, and dataset/processed/features/.
+dataset/raw/*.csv
+dataset/processed/cleaned_reviews.csv
+dataset/processed/cleaned_products.csv
+
+# 5. Temporary checkpoints, logs, OS & IDE files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
